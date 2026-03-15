@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HKARENA - النسخة الاحترافية الذكية</title>
+    <style>
+        /* الواجهة الاحترافية التي صممناها */
+        body {
+            background: #0f0c29;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: white;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-align: center;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 255, 204, 0.3);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            max-width: 800px;
+            width: 90%;
+        }
+
+        h1 { color: #00ffcc; text-shadow: 0 0 10px rgba(0, 255, 204, 0.5); font-size: 2.5em; }
+
+        /* شريط التحديث "المتحدث" */
+        #live-updates {
+            background: #000;
+            color: #00ffcc;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+            font-weight: bold;
+            border-left: 4px solid #e94560;
+            min-height: 25px;
+            transition: all 0.5s ease;
+        }
+
+        /* حل مشكلة الصور */
+        .image-box img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 15px;
+            margin: 20px 0;
+            border: 2px solid #00ffcc;
+            /* هذا السطر يضمن عدم ظهور أيقونة "الصورة المكسورة" البشعة */
+            object-fit: cover;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>HKARENA <span style="color: #e94560;">ARENA</span></h1>
+        
+        <div id="live-updates">جاري تحميل البيانات...</div>
+
+        <div class="image-box">
+            <img src="logo.png" alt="HKARENA LOGO" onerror="this.src='https://via.placeholder.com/400x200/16213e/00ffcc?text=HKARENA+READY'">
+        </div>
+
+        <p>مرحباً بك في ساحة القتال الخاصة بك. الموقع الآن يعمل بكفاءة تامة.</p>
+    </div>
+
+    <script>
+        // مصفوفة البيانات (محاكاة للـ API الخاص ببايثون)
+        const updates = [
+            "🚀 أهلاً بك! تم تحديث النظام بنجاح.",
+            "🛡️ حالة السيرفر: مستقرة وجاهزة للعمل.",
+            "💡 نصيحة اليوم: استمر في تطوير مهاراتك البرمجية.",
+            "✅ تم إصلاح مشكلات الصور والمسارات التلقائية.",
+            "🎮 HKARENA الآن تدعم التحديثات الفورية."
+        ];
+
+        let index = 0;
+
+        // وظيفة التحديث الدوري
+        function startTalking() {
+            const updateElement = document.getElementById('live-updates');
+            
+            setInterval(() => {
+                updateElement.style.opacity = 0; // تأثير تلاشي عند التغيير
+                
+                setTimeout(() => {
+                    updateElement.innerText = updates[index];
+                    updateElement.style.opacity = 1;
+                    index = (index + 1) % updates.length;
+                }, 500);
+
+            }, 4000); // يتحدث كل 4 ثوانٍ
+        }
+
+        // تشغيل الوظيفة فور تحميل الصفحة
+        window.onload = startTalking;
+    </script>
+</body>
+</html>
